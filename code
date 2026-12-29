@@ -1,0 +1,37 @@
+import pandas as pd
+from sklearn.datasets import load_breast_cancer as ds
+from sklearn.model_selection import train_test_split as split
+from sklearn.dummy import DummyClassifier as dc
+from sklearn.linear_model import LogisticRegression as lr
+from sklearn.preprocessing import StandardScaler as ss
+from sklearn.pipeline import make_pipeline as pipe
+from sklearn.metrics import accuracy_score as acc
+
+data = ds()
+
+x = pd.DataFrame(data.data, columns=data.feature_names)
+y = pd.Series(data.target)
+
+x_train, x_test, y_train, y_test = split(
+    x, y, test_size=0.2, random_state=42, stratify=y
+)
+
+base = dc(strategy="most_frequent")
+base.fit(x_train, y_train)
+
+p1 = base.predict(x_test)
+a1 = acc(y_test, p1)
+
+model = pipe(ss(), lr(max_iter=5000))
+model.fit(x_train, y_train)
+
+p2 = model.predict(x_test)
+a2 = acc(y_test, p2)
+
+print("Baseline accuracy:", a1)
+print("Model accuracy:", a2)
+
+if a2 > a1:
+    print("Model performs better than baseline")
+else:
+    print("Model does not beat baseline")
