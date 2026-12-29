@@ -11,7 +11,6 @@ The dataset contains 569 rows and 30 features.
 Tools Used
 * Python
 * Pandas
-* NumPy
 * Scikit-learn
 * Google Colab
 
