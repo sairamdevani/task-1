@@ -32,8 +32,3 @@ Conclusion
 Through this task, I learned how to prepare a dataset, split data into training and testing sets, create a baseline model and train a simple machine learning model.
 I also learned how to check and compare model accuracy.
 This project helped me understand the basic steps involved in a Machine Learning project.
-How to Run
-1. Download the notebook.
-2. Open it in Google Colab or Jupyter Notebook.
-3. Run all the code cells.
-4. Check the output and accuracy.
